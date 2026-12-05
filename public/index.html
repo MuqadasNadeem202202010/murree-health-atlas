@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Murree Road Health Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Splash -->
+  <div id="splash">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="s-inner">
+      <p class="s-kicker">Web GIS &middot; Islamabad</p>
+      <svg class="ecg" viewBox="0 0 600 120" preserveAspectRatio="none">
+        <polyline class="ecg-line" points="0,60 120,60 150,60 170,20 195,100 220,10 240,60 330,60 360,60 380,35 400,85 420,60 600,60"/>
+      </svg>
+      <h1 class="s-title">Murree Road <span>Health Atlas</span></h1>
+      <p class="s-sub">Hospitals, clinics, labs and pharmacies along the Islamabad section of Murree Road</p>
+      <button id="enterBtn" class="s-btn"><span>Enter the atlas</span><i>&rarr;</i></button>
+      <p class="s-by">Muqadas Nadeem &middot; FA23-BRG-051<br>COMSATS University Islamabad</p>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div id="map"></div>
+  <div id="switcher" class="switcher"></div>
+  <a id="sos" class="sos" href="tel:1122" aria-label="Call Rescue 1122">
+    <b>SOS</b><span>1122</span>
+  </a>
+
+  <!-- Floating glass panel -->
+  <aside id="panel" class="panel">
+    <button id="handle" class="handle" aria-label="Toggle panel"><span></span></button>
+
+    <header class="head">
+      <p class="kicker">Web GIS &middot; Islamabad</p>
+      <h1>Murree Road <em>Health Atlas</em></h1>
+      <svg class="mini-ecg" viewBox="0 0 300 30" preserveAspectRatio="none">
+        <polyline points="0,15 90,15 105,15 115,4 127,26 138,2 148,15 300,15"/>
+      </svg>
+      <p class="sub">Islamabad section &middot; hospitals &amp; healthcare facilities</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>Facilities</span></div>
+      <div class="stat"><b id="stat24">0</b><span>Open 24h</span></div>
+      <div class="stat"><b id="statHosp">0</b><span>Hospitals</span></div>
+    </div>
+
+    <input id="search" type="search" placeholder="Search hospital, pharmacy, area...">
+    <div id="chips" class="chips"></div>
+
+    <div class="actions">
+      <label class="toggle">
+        <input type="checkbox" id="emergency">
+        <span class="sw"></span>
+        <span>24h only</span>
+      </label>
+      <button id="locateBtn" class="locate">Find nearest to me</button>
+    </div>
+    <p id="nearNote" class="near-note"></p>
+
+    <ul id="list" class="list"></ul>
+
+    <footer>
+      Muqadas Nadeem &middot; FA23-BRG-051 &middot; MET418<br>
+      COMSATS University Islamabad
+    </footer>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
